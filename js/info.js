@@ -1,0 +1,17 @@
+/* Short explanations for every value and control: hover, press and hold, or switch on Explain. */
+(function (root) {
+'use strict';
+const D = DATA;
+let el, tm = 0, cur = null, mode = false;
+const PAGE = {};
+function text(k) { if (k.startsWith('v.')) { const v = D.VAL[k.slice(2)]; return v && { t: v[0], w: v[3], v: p => v[1](p) + (v[2] ? ' ' + v[2] : '') }; } if (k.startsWith('eq.')) { const q = D.EQ[k.slice(3)]; return q && { t: q[0], w: q[1], e: q[2] }; } const c = D.INFO[k] || PAGE[k]; return c && { t: c[0], w: c[1] }; }
+function show(a, p) { const k = a.dataset.i, d = text(k); if (!d) return; cur = a; el.innerHTML = `<h4>${d.t}${d.v ? `<b>${d.v(p)}</b>` : ''}</h4>${d.m ? `<p class="mk">${d.m}</p>` : ''}<p>${d.w}</p>${d.e ? `<p class="eli"><i>In plain words</i>${d.e}</p>` : ''}${a.dataset.why ? `<p class="why">${a.dataset.why}</p>` : ''}`; el.hidden = false; const r = a.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, W = innerWidth, H = innerHeight; let x = r.left + r.width / 2 - w / 2, y = r.bottom + 8; if (y + h > H - 6) y = r.top - h - 8; if (y < 6) { y = Math.max(6, Math.min(H - h - 6, r.top)); x = r.left - w - 10; if (x < 6) x = r.right + 10; } el.style.left = Math.max(6, Math.min(W - w - 6, x)) + 'px'; el.style.top = y + 'px'; }
+function hide() { clearTimeout(tm); if (el) el.hidden = true; cur = null; }
+function init(getP) {
+  el = document.createElement('div'); el.id = 'info'; el.hidden = true; el.setAttribute('role', 'tooltip'); document.body.appendChild(el); const at = e => e.target.closest && e.target.closest('[data-i]'); let touch = false, hold = 0, held = false;
+  addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const a = at(e); if (a === cur) return; hide(); if (a) tm = setTimeout(() => a.isConnected && show(a, getP()), 420); }); addEventListener('pointerout', e => { if (e.pointerType !== 'touch' && !e.relatedTarget) hide(); });
+  addEventListener('pointerdown', e => { touch = e.pointerType === 'touch'; held = false; if (!mode) hide(); const a = at(e); if (touch && a && !mode) hold = setTimeout(() => { held = true; show(a, getP()); }, 520); }, true); const c = () => clearTimeout(hold); addEventListener('pointerup', c, true); addEventListener('pointercancel', c, true); addEventListener('pointermove', e => { if (Math.abs(e.movementX) + Math.abs(e.movementY) > 6) c(); }, true);
+  addEventListener('click', e => { const a = at(e); if (held) { e.preventDefault(); e.stopPropagation(); held = false; return; } if (mode && a && a.dataset.i !== 'infomode' && !a.closest('#coach')) { e.preventDefault(); e.stopPropagation(); show(a, getP()); } else if (mode && !a) hide(); }, true); addEventListener('focusin', e => { const a = at(e); if (a && a.matches(':focus-visible') && !touch) { clearTimeout(tm); tm = setTimeout(() => show(a, getP()), 700); } }); addEventListener('focusout', () => { if (!mode) hide(); }); addEventListener('scroll', () => { if (!mode) hide(); }, true); addEventListener('contextmenu', e => { if (touch && at(e)) e.preventDefault(); }); addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+}
+root.Info = { text, init, hide, mode: b => { if (b !== undefined) { mode = b; document.body.classList.toggle('explain', b); if (!b) hide(); } return mode; }, refresh: p => { if (cur && !cur.isConnected) hide(); else if (cur && !el.hidden) { const d = text(cur.dataset.i), b = el.querySelector('h4 b'); if (d && d.v && b) b.textContent = d.v(p); } } };
+})(self);

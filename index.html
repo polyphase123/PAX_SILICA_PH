@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PAX SILICA PH: what the chip campus in Tarlac could look like</title>
+<meta name="description" content="A 3D concept of the proposed Pax Silica campus in New Clark City. Water it needs, own wells, rain pond, rooftop solar and other power, buildings cut open, and a map of the data centers in the Philippines.">
+<meta name="theme-color" content="#16242b">
+<meta property="og:title" content="PAX SILICA PH: what the chip campus in Tarlac could look like">
+<meta property="og:description" content="How much water and power would it take? Move the sliders and look inside.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://polyphase123.github.io/PAX_SILICA_PH/">
+<meta property="og:image" content="https://polyphase123.github.io/PAX_SILICA_PH/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2316242b'/%3E%3Crect x='9' y='9' width='14' height='14' fill='%23e6b820'/%3E%3Cpath d='M12 4v5M16 4v5M20 4v5M12 23v5M16 23v5M20 23v5M4 12h5M4 16h5M4 20h5M23 12h5M23 16h5M23 20h5' stroke='%23eef3f3' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=21792cc4">
+<link rel="stylesheet" href="css/pax.css?v=21792cc4">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><b>PAX SILICA PH</b><span>Concept for New Clark City, Tarlac</span></div>
+  <button type="button" id="status" data-a="go:over" data-i="status"><span id="stt"></span><small id="hrs"></small></button>
+  <div class="mw" data-i="v.need" tabindex="0"><b id="mw">0</b><i>million L a day</i></div>
+  <div class="ks">
+    <div data-i="v.load" tabindex="0"><span>Power</span><b id="kl"></b><i>MW</i></div>
+    <div data-i="v.sun" tabindex="0"><span>Sun now</span><b id="ks"></b><i>MW</i></div>
+    <div data-i="v.roofs" tabindex="0"><span>Roof solar</span><b id="kr2"></b><i>% of energy</i></div>
+    <div data-i="v.low" tabindex="0"><span>Pond</span><b id="kp"></b><i>%</i></div>
+    <div data-i="time" tabindex="0"><span id="kd"></span><b id="kt"></b><i></i></div>
+  </div>
+  <div class="ctl tm"><label data-i="month"><span id="mo2"></span><input type="range" data-r="mon" min="0" max="11" step="1" aria-label="Month"></label><label data-i="tod"><span>Time of day</span><input type="range" data-r="tod" min="0" max="23.9" step="0.1" aria-label="Time of day"></label><button type="button" class="b" id="play" data-a="play" data-i="play">Stop time</button></div>
+  <div class="ctl r"><button type="button" class="b" id="im" data-a="infomode" data-i="infomode" aria-pressed="false">Explain</button><button type="button" class="b" id="wide" data-a="wide" data-i="wide" aria-pressed="false">Wider page</button></div>
+</header>
+<nav id="nav" aria-label="Pages"></nav>
+<main id="stage">
+  <div id="lbs"></div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <div id="ptip" role="status" hidden></div>
+  <div id="bar"><div id="views" role="group" aria-label="Views"></div><div id="tog" role="group" aria-label="3D options"></div></div>
+  <p id="no3d" hidden>This browser could not start the 3D view. All pages still work.</p>
+  <div id="load">Building the campus</div>
+  <section id="begin" aria-label="Choose how to begin">
+    <h1>What would the Pax Silica campus look like?</h1>
+    <p>A 3D concept for the chip campus proposed in New Clark City, Tarlac. How much water and power would it take, and where would it come from?</p>
+    <div class="ch">
+      <button type="button" data-a="begin:look" data-i="begin"><b>See the campus</b><span>Fabs, packaging, homes and power</span></button>
+      <button type="button" data-a="begin:inside" data-i="begin"><b>Look inside</b><span>Clean rooms, NVIDIA racks, water plant</span></button>
+      <button type="button" data-a="begin:water" data-i="begin"><b>Go underground</b><span>Own wells and what the rain refills</span></button>
+      <button type="button" data-a="begin:sun" data-i="begin"><b>Put solar on the roofs</b><span>And see how far it goes</span></button>
+      <button type="button" data-a="begin:map" data-i="begin"><b>Data centers on the map</b><span>Where they are and how they look</span></button>
+    </div>
+    <p class="by">Developed by Engr. Franz Xyrlo Tobias, PEE. An independent concept, not an official plan. As of 31 December 2026 nothing is signed and no site plan is public.</p>
+  </section>
+</main>
+<aside id="panel" aria-label="Page">
+  <div id="ph"><button type="button" class="b" id="back" data-a="back" data-i="back">Back</button><h2 id="pt"></h2></div>
+  <div id="pb"></div>
+</aside>
+<script src="vendor/three.min.js"></script>
+<script src="js/model.js?v=21792cc4"></script>
+<script src="js/coast.js?v=21792cc4"></script>
+<script src="js/data.js?v=21792cc4"></script>
+<script src="js/realism.js?v=21792cc4"></script>
+<script src="js/post.js?v=21792cc4"></script>
+<script src="js/eng.js?v=21792cc4"></script>
+<script src="js/campus.js?v=21792cc4"></script>
+<script src="js/insides.js?v=21792cc4"></script>
+<script src="js/centers.js?v=21792cc4"></script>
+<script src="js/scene.js?v=21792cc4"></script>
+<script src="js/charts.js?v=21792cc4"></script>
+<script src="js/info.js?v=21792cc4"></script>
+<script src="js/ui.js?v=21792cc4"></script>
+</body>
+</html>
